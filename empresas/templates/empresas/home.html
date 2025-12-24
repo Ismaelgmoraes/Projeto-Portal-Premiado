@@ -1,0 +1,539 @@
+{% extends 'base.html' %}
+
+{% block title %}Portal Premiado - Empresas Locais e Sorteios{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        animation: fadeInUp 0.8s;
+    }
+
+    .hero p {
+        font-size: 20px;
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
+
+    .search-box {
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        gap: 10px;
+        background: white;
+        padding: 8px;
+        border-radius: 50px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .search-box input {
+        flex: 1;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        outline: none;
+    }
+
+    .search-box button {
+        padding: 12px 30px;
+        border-radius: 50px;
+    }
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .section-title h2 {
+        font-size: 36px;
+        color: var(--dark);
+        margin-bottom: 10px;
+    }
+
+    .section-title p {
+        color: #6b7280;
+        font-size: 18px;
+    }
+
+    /* Banner Patrocinador */
+    .banner-patrocinador {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 0;
+        margin-bottom: 40px;
+    }
+
+    .banner-content {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    }
+
+    .banner-badge {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .badge-patrocinador {
+        background: linear-gradient(135deg, #fbbf24 0%, var(--secondary) 100%);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+        display: inline-block;
+    }
+
+    .banner-grid {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .banner-logo {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .banner-placeholder {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 48px;
+    }
+
+    .banner-info h2 {
+        font-size: 32px;
+        color: var(--dark);
+        margin-bottom: 10px;
+    }
+
+    .banner-info p {
+        color: #6b7280;
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    .banner-tags {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .banner-tag {
+        background: var(--light);
+        padding: 8px 15px;
+        border-radius: 8px;
+        font-size: 14px;
+    }
+
+    .banner-actions {
+        text-align: center;
+    }
+
+    .btn-whatsapp {
+        background: #25D366;
+        color: white;
+        padding: 15px 30px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        display: block;
+        white-space: nowrap;
+        transition: all 0.3s;
+    }
+
+    .btn-whatsapp:hover {
+        background: #128C7E;
+        transform: translateY(-2px);
+    }
+
+    /* Sorteio Destaque */
+    .sorteio-destaque {
+        background: linear-gradient(135deg, #fbbf24 0%, var(--secondary) 100%);
+        border-radius: 20px;
+        padding: 40px;
+        color: white;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        box-shadow: 0 20px 40px rgba(245, 158, 11, 0.3);
+    }
+
+    .sorteio-info h2 {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .sorteio-info p {
+        font-size: 18px;
+        margin-bottom: 20px;
+        opacity: 0.95;
+    }
+
+    .sorteio-stats {
+        display: flex;
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .stat {
+        background: rgba(255,255,255,0.2);
+        padding: 15px 20px;
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+    }
+
+    .stat-number {
+        font-size: 28px;
+        font-weight: bold;
+        display: block;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        opacity: 0.9;
+    }
+
+    /* Cards de Empresas */
+    .empresas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+    }
+
+    .empresa-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        cursor: pointer;
+    }
+
+    .empresa-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .empresa-banner {
+        height: 180px;
+        position: relative;
+    }
+
+    .badge-destaque {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: var(--secondary);
+        color: white;
+        padding: 5px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .empresa-logo {
+        position: absolute;
+        bottom: -40px;
+        left: 20px;
+        width: 80px;
+        height: 80px;
+        background: white;
+        border-radius: 15px;
+        border: 4px solid white;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .empresa-content {
+        padding: 50px 20px 20px;
+    }
+
+    .empresa-nome {
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--dark);
+        margin-bottom: 8px;
+    }
+
+    .empresa-categoria {
+        display: inline-block;
+        padding: 4px 12px;
+        background: #e0e7ff;
+        color: var(--primary);
+        border-radius: 20px;
+        font-size: 12px;
+        margin-bottom: 10px;
+    }
+
+    .empresa-descricao {
+        color: #6b7280;
+        font-size: 14px;
+        margin-bottom: 15px;
+        line-height: 1.6;
+    }
+
+    .empresa-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+    }
+
+    .rating {
+        color: var(--secondary);
+        font-weight: 600;
+    }
+
+    /* Categorias */
+    .categorias-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 20px;
+    }
+
+    .categoria-card {
+        background: white;
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        transition: all 0.3s;
+        cursor: pointer;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .categoria-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        background: var(--primary);
+        color: white;
+    }
+
+    .categoria-icon {
+        font-size: 40px;
+        margin-bottom: 10px;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .hero h1 {
+            font-size: 32px;
+        }
+
+        .banner-grid {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .sorteio-destaque {
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        .empresas-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>🎉 Descubra as Melhores Empresas e Concorra a Prêmios!</h1>
+        <p>Conecte-se com negócios locais e participe de sorteios incríveis</p>
+        <div class="search-box">
+            <input type="text" placeholder="Busque por empresas, produtos ou serviços..." id="searchInput">
+            <button class="btn btn-primary" onclick="buscar()">Buscar</button>
+        </div>
+    </div>
+</section>
+
+{% if sorteio_destaque and sorteio_destaque.empresa_patrocinadora %}
+<!-- RN7: BANNER GIGANTE DA EMPRESA PATROCINADORA -->
+<section class="banner-patrocinador">
+    <div class="container">
+        <div class="banner-content">
+            <div class="banner-badge">
+                <span class="badge-patrocinador">
+                    ⭐ PATROCINADOR OFICIAL DO SORTEIO
+                </span>
+            </div>
+            
+            <div class="banner-grid">
+                {% if sorteio_destaque.empresa_patrocinadora.logo %}
+                <img src="{{ sorteio_destaque.empresa_patrocinadora.logo.url }}" 
+                     alt="{{ sorteio_destaque.empresa_patrocinadora.nome }}"
+                     class="banner-logo">
+                {% else %}
+                <div class="banner-placeholder">
+                    🏢
+                </div>
+                {% endif %}
+                
+                <div class="banner-info">
+                    <h2>{{ sorteio_destaque.empresa_patrocinadora.nome }}</h2>
+                    <p>{{ sorteio_destaque.empresa_patrocinadora.descricao|truncatewords:20 }}</p>
+                    <div class="banner-tags">
+                        <span class="banner-tag">
+                            📍 {{ sorteio_destaque.empresa_patrocinadora.bairro }}, {{ sorteio_destaque.empresa_patrocinadora.cidade }}
+                        </span>
+                        <span class="banner-tag">
+                            ⭐ {{ sorteio_destaque.empresa_patrocinadora.avaliacao_media|floatformat:1 }}
+                        </span>
+                        <span class="banner-tag">
+                            📂 {{ sorteio_destaque.empresa_patrocinadora.categoria.nome }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="banner-actions">
+                    <a href="{% url 'empresa_detalhe' sorteio_destaque.empresa_patrocinadora.id %}" 
+                       class="btn btn-primary" 
+                       style="padding: 15px 30px; font-size: 18px; white-space: nowrap; display: block; margin-bottom: 10px;">
+                        Visitar Empresa
+                    </a>
+                    <a href="https://wa.me/55{{ sorteio_destaque.empresa_patrocinadora.whatsapp }}" 
+                       target="_blank"
+                       class="btn-whatsapp">
+                        💬 WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if sorteio_destaque %}
+<section class="section">
+    <div class="container">
+        <div class="sorteio-destaque">
+            <div class="sorteio-info">
+                <h2>🏆 {{ sorteio_destaque.titulo }}</h2>
+                <p>{{ sorteio_destaque.descricao|truncatewords:20 }}</p>
+                <div class="sorteio-stats">
+                    <div class="stat">
+                        <span class="stat-number">{{ sorteio_destaque.total_participantes }}</span>
+                        <span class="stat-label">Participantes</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">{{ sorteio_destaque.premio }}</span>
+                        <span class="stat-label">Prêmio</span>
+                    </div>
+                </div>
+                <a href="{% url 'sorteio_detalhe' sorteio_destaque.id %}" class="btn" style="background: white; color: var(--secondary);">Participar Agora</a>
+            </div>
+            <div>
+                {% if sorteio_destaque.imagem %}
+                <img src="{{ sorteio_destaque.imagem.url }}" alt="{{ sorteio_destaque.titulo }}" style="width: 100%; border-radius: 15px;">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>⭐ Empresas em Destaque</h2>
+            <p>Parceiros premium com avaliações excepcionais</p>
+        </div>
+        <div class="empresas-grid" style="margin-bottom: 50px;">
+            {% for empresa in empresas_destaque %}
+            <div class="empresa-card" onclick="window.location.href='{% url 'empresa_detalhe' empresa.id %}'">
+                <div class="empresa-banner" style="background: linear-gradient(135deg, {% cycle '#667eea' '#f093fb' '#4facfe' '#43e97b' '#fa709a' '#30cfd0' %} 0%, {% cycle '#764ba2' '#f5576c' '#00f2fe' '#38f9d7' '#fee140' '#330867' %} 100%);">
+                    <span class="badge-destaque">⭐ DESTAQUE</span>
+                    {% if empresa.logo %}
+                    <img src="{{ empresa.logo.url }}" alt="{{ empresa.nome }}" class="empresa-logo">
+                    {% endif %}
+                </div>
+                <div class="empresa-content">
+                    <h3 class="empresa-nome">{{ empresa.nome }}</h3>
+                    <span class="empresa-categoria">{{ empresa.categoria.nome }}</span>
+                    <p class="empresa-descricao">{{ empresa.descricao|truncatewords:15 }}</p>
+                    <div class="empresa-footer">
+                        <span class="rating">⭐ {{ empresa.avaliacao_media|floatformat:1 }}</span>
+                        <span style="color: #9ca3af; font-size: 13px;">📍 {{ empresa.bairro }}</span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p style="text-align: center; grid-column: 1/-1; color: #9ca3af;">Nenhuma empresa em destaque no momento.</p>
+            {% endfor %}
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="{% url 'guia_empresas' %}" class="btn btn-outline" style="padding: 15px 40px; font-size: 16px;">
+                Ver Todas as Empresas →
+            </a>
+        </div>
+    </div>
+</section>
+
+{% if categorias %}
+<section class="section" style="background: white;">
+    <div class="container">
+        <div class="section-title">
+            <h2>Explore por Categoria</h2>
+            <p>Encontre exatamente o que você procura</p>
+        </div>
+        <div class="categorias-grid">
+            {% for categoria in categorias %}
+            <div class="categoria-card" onclick="window.location.href='{% url 'guia_empresas' %}?categoria={{ categoria.id }}'">
+                <div class="categoria-icon">{{ categoria.icone|default:"📦" }}</div>
+                <div>{{ categoria.nome }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<script>
+function buscar() {
+    const query = document.getElementById('searchInput').value;
+    window.location.href = '{% url "guia_empresas" %}?busca=' + encodeURIComponent(query);
+}
+
+document.getElementById('searchInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        buscar();
+    }
+});
+</script>
+{% endblock %}

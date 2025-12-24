@@ -1,0 +1,228 @@
+<!-- ============================================================================ -->
+<!-- ARQUIVO: templates/empresas/sorteios.html -->
+<!-- ============================================================================ -->
+
+{% extends 'base.html' %}
+
+{% block title %}Sorteios - Portal Premiado{% endblock %}
+
+{% block extra_css %}
+<style>
+    .page-header {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+        padding: 60px 0;
+        text-align: center;
+    }
+
+    .page-header h1 {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .sorteios-section {
+        padding: 50px 0;
+    }
+
+    .sorteios-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .sorteio-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.3s;
+    }
+
+    .sorteio-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .sorteio-img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .sorteio-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .badge-ativo {
+        background: var(--success);
+        color: white;
+    }
+
+    .badge-breve {
+        background: var(--secondary);
+        color: white;
+    }
+
+    .badge-encerrado {
+        background: #6b7280;
+        color: white;
+    }
+
+    .sorteio-content {
+        padding: 25px;
+    }
+
+    .sorteio-titulo {
+        font-size: 22px;
+        font-weight: bold;
+        color: var(--dark);
+        margin-bottom: 10px;
+    }
+
+    .sorteio-premio {
+        background: linear-gradient(135deg, #fbbf24 0%, var(--secondary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-size: 26px;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+
+    .sorteio-info {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 20px 0;
+    }
+
+    .info-badge {
+        background: var(--light);
+        padding: 12px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+    .info-label {
+        font-size: 12px;
+        color: #6b7280;
+        display: block;
+    }
+
+    .info-value {
+        font-size: 18px;
+        font-weight: bold;
+        color: var(--dark);
+    }
+
+    @media (max-width: 768px) {
+        .sorteios-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>🎁 Sorteios e Promoções</h1>
+        <p style="font-size: 18px; opacity: 0.9;">Participe e concorra a prêmios incríveis!</p>
+    </div>
+</div>
+
+<div class="container">
+    {% if sorteios_ativos %}
+    <section class="sorteios-section">
+        <h2 style="font-size: 32px; margin-bottom: 15px;">🔥 Sorteios Ativos</h2>
+        <p style="color: #6b7280; margin-bottom: 30px;">Participe agora e boa sorte!</p>
+        <div class="sorteios-grid">
+            {% for sorteio in sorteios_ativos %}
+            <div class="sorteio-card" onclick="window.location.href='{% url 'sorteio_detalhe' sorteio.id %}'">
+                <div style="position: relative;">
+                    {% if sorteio.imagem %}
+                    <img src="{{ sorteio.imagem.url }}" alt="{{ sorteio.titulo }}" class="sorteio-img">
+                    {% endif %}
+                    <span class="sorteio-badge badge-ativo">✅ Ativo</span>
+                </div>
+                <div class="sorteio-content">
+                    <h3 class="sorteio-titulo">{{ sorteio.titulo }}</h3>
+                    <div class="sorteio-premio">🏆 {{ sorteio.premio }}</div>
+                    <p style="color: #6b7280; margin: 15px 0;">{{ sorteio.descricao|truncatewords:20 }}</p>
+                    <div class="sorteio-info">
+                        <div class="info-badge">
+                            <span class="info-label">Participantes</span>
+                            <span class="info-value">{{ sorteio.total_participantes }}</span>
+                        </div>
+                        <div class="info-badge">
+                            <span class="info-label">Encerra em</span>
+                            <span class="info-value">{{ sorteio.data_fim|date:"d/m" }}</span>
+                        </div>
+                    </div>
+                    <a href="{% url 'sorteio_detalhe' sorteio.id %}" class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                        Participar Agora
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if sorteios_breve %}
+    <section class="sorteios-section" style="background: var(--light); padding: 50px 20px; border-radius: 20px; margin: 40px 0;">
+        <h2 style="font-size: 32px; margin-bottom: 15px;">⏰ Em Breve</h2>
+        <p style="color: #6b7280; margin-bottom: 30px;">Fique atento aos próximos sorteios!</p>
+        <div class="sorteios-grid">
+            {% for sorteio in sorteios_breve %}
+            <div class="sorteio-card">
+                <div style="position: relative;">
+                    {% if sorteio.imagem %}
+                    <img src="{{ sorteio.imagem.url }}" alt="{{ sorteio.titulo }}" class="sorteio-img">
+                    {% endif %}
+                    <span class="sorteio-badge badge-breve">⏰ Em Breve</span>
+                </div>
+                <div class="sorteio-content">
+                    <h3 class="sorteio-titulo">{{ sorteio.titulo }}</h3>
+                    <div class="sorteio-premio">🏆 {{ sorteio.premio }}</div>
+                    <p style="color: #6b7280; margin: 15px 0;">{{ sorteio.descricao|truncatewords:20 }}</p>
+                    <div class="info-badge" style="width: 100%;">
+                        <span class="info-label">Inicia em</span>
+                        <span class="info-value">{{ sorteio.data_inicio|date:"d/m/Y" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if sorteios_encerrados %}
+    <section class="sorteios-section">
+        <h2 style="font-size: 32px; margin-bottom: 15px;">📋 Sorteios Encerrados</h2>
+        <div class="sorteios-grid">
+            {% for sorteio in sorteios_encerrados %}
+            <div class="sorteio-card" style="opacity: 0.8;">
+                <div style="position: relative;">
+                    {% if sorteio.imagem %}
+                    <img src="{{ sorteio.imagem.url }}" alt="{{ sorteio.titulo }}" class="sorteio-img">
+                    {% endif %}
+                    <span class="sorteio-badge badge-encerrado">✓ Encerrado</span>
+                </div>
+                <div class="sorteio-content">
+                    <h3 class="sorteio-titulo">{{ sorteio.titulo }}</h3>
+                    <p style="color: #6b7280; margin: 15px 0;">Teve {{ sorteio.total_participantes }} participantes</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}

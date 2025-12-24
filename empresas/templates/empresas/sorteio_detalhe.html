@@ -1,0 +1,289 @@
+<!-- ============================================================================ -->
+<!-- ARQUIVO: templates/empresas/sorteio_detalhe.html -->
+<!-- ============================================================================ -->
+
+{% extends 'base.html' %}
+
+{% block title %}{{ sorteio.titulo }} - Portal Premiado{% endblock %}
+
+{% block extra_css %}
+<style>
+    .sorteio-hero {
+        background: linear-gradient(135deg, #fbbf24 0%, var(--secondary) 100%);
+        color: white;
+        padding: 50px 0;
+    }
+
+    .sorteio-hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+    }
+
+    .sorteio-hero h1 {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .sorteio-hero-img {
+        width: 100%;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .participar-box {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        margin: -80px 0 40px;
+        position: relative;
+        z-index: 10;
+    }
+
+    .participar-content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin: 20px 0;
+    }
+
+    .stat-box {
+        background: var(--light);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .stat-number {
+        font-size: 32px;
+        font-weight: bold;
+        color: var(--primary);
+        display: block;
+    }
+
+    .stat-label {
+        color: #6b7280;
+        font-size: 14px;
+        margin-top: 5px;
+    }
+
+    .progress-bar {
+        height: 30px;
+        background: var(--light);
+        border-radius: 15px;
+        overflow: hidden;
+        margin: 20px 0;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        transition: width 0.5s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .info-section {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        margin: 30px 0;
+    }
+
+    .info-section h2 {
+        font-size: 28px;
+        color: var(--dark);
+        margin-bottom: 20px;
+    }
+
+    .regras-list {
+        list-style: none;
+        counter-reset: regra-counter;
+    }
+
+    .regras-list li {
+        counter-increment: regra-counter;
+        padding: 15px 20px 15px 60px;
+        margin: 10px 0;
+        background: var(--light);
+        border-radius: 10px;
+        position: relative;
+    }
+
+    .regras-list li::before {
+        content: counter(regra-counter);
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 30px;
+        height: 30px;
+        background: var(--primary);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+        .sorteio-hero-content,
+        .participar-content {
+            grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="sorteio-hero">
+    <div class="container">
+        <div class="sorteio-hero-content">
+            <div>
+                <span class="status-badge" style="background: {% if sorteio.status == 'ativo' %}var(--success){% elif sorteio.status == 'em_breve' %}var(--secondary){% else %}#6b7280{% endif %};">
+                    {% if sorteio.status == 'ativo' %}✅ Ativo{% elif sorteio.status == 'em_breve' %}⏰ Em Breve{% else %}✓ Encerrado{% endif %}
+                </span>
+                <h1>{{ sorteio.titulo }}</h1>
+                <p style="font-size: 20px; opacity: 0.95; line-height: 1.6;">{{ sorteio.descricao }}</p>
+                <div class="stats-grid" style="margin-top: 30px;">
+                    <div class="stat-box" style="background: rgba(255,255,255,0.2);">
+                        <span class="stat-number" style="color: white;">{{ sorteio.total_participantes }}</span>
+                        <span class="stat-label" style="color: white;">Participantes</span>
+                    </div>
+                    <div class="stat-box" style="background: rgba(255,255,255,0.2);">
+                        <span class="stat-number" style="color: white;">{{ sorteio.data_fim|date:"d/m" }}</span>
+                        <span class="stat-label" style="color: white;">Encerramento</span>
+                    </div>
+                    <div class="stat-box" style="background: rgba(255,255,255,0.2);">
+                        <span class="stat-number" style="color: white;">{{ sorteio.data_sorteio|date:"d/m" }}</span>
+                        <span class="stat-label" style="color: white;">Sorteio</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                {% if sorteio.imagem %}
+                <img src="{{ sorteio.imagem.url }}" alt="{{ sorteio.titulo }}" class="sorteio-hero-img">
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="participar-box">
+        <div class="participar-content">
+            <div>
+                <h2 style="font-size: 32px; color: var(--dark); margin-bottom: 10px;">
+                    🏆 {{ sorteio.premio }}
+                </h2>
+                <p style="color: #6b7280; font-size: 16px;">
+                    {% if participando %}
+                        ✅ Você já está participando deste sorteio!
+                    {% elif sorteio.status == 'ativo' %}
+                        Participe gratuitamente e concorra a este prêmio incrível!
+                    {% elif sorteio.status == 'em_breve' %}
+                        Em breve você poderá participar deste sorteio!
+                    {% else %}
+                        Este sorteio já foi encerrado.
+                    {% endif %}
+                </p>
+
+                {% if sorteio.meta_participantes %}
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {% widthratio sorteio.total_participantes sorteio.meta_participantes 100 %}%;">
+                        {{ sorteio.total_participantes }} / {{ sorteio.meta_participantes }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+            <div>
+                {% if user.is_authenticated %}
+                    {% if sorteio.status == 'ativo' and not participando %}
+                    <form method="post" action="{% url 'participar_sorteio' sorteio.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 20px; font-size: 18px;">
+                            🎯 Participar Agora
+                        </button>
+                    </form>
+                    {% elif participando %}
+                    <button class="btn" style="width: 100%; padding: 20px; font-size: 18px; background: var(--success); color: white;" disabled>
+                        ✅ Participando
+                    </button>
+                    {% endif %}
+                {% else %}
+                <a href="/admin/login/?next={% url 'sorteio_detalhe' sorteio.id %}" class="btn btn-primary" style="width: 100%; padding: 20px; font-size: 18px; text-align: center; display: block;">
+                    🔐 Faça Login para Participar
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    {% if sorteio.premio_progressivo %}
+    <div class="info-section" style="background: linear-gradient(135deg, #e0e7ff 0%, #fef3c7 100%);">
+        <h2>🎁 Prêmios Progressivos</h2>
+        <p style="color: #6b7280; margin-bottom: 20px;">
+            Quanto mais participantes, melhores os prêmios! Compartilhe com seus amigos!
+        </p>
+        <div style="white-space: pre-line; line-height: 1.8;">{{ sorteio.premio_progressivo }}</div>
+    </div>
+    {% endif %}
+
+    <div class="info-section">
+        <h2>📋 Regras do Sorteio</h2>
+        <ol class="regras-list">
+            {% for regra in sorteio.regras|linebreaks|striptags|split:"\n" %}
+                {% if regra %}
+                <li>{{ regra }}</li>
+                {% endif %}
+            {% endfor %}
+        </ol>
+    </div>
+
+    {% if sorteio.empresa_patrocinadora %}
+    <div class="info-section" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white;">
+        <h2 style="color: white;">🏢 Patrocinador</h2>
+        <div style="display: flex; align-items: center; gap: 20px; margin-top: 20px;">
+            {% if sorteio.empresa_patrocinadora.logo %}
+            <img src="{{ sorteio.empresa_patrocinadora.logo.url }}" alt="{{ sorteio.empresa_patrocinadora.nome }}" 
+                 style="width: 80px; height: 80px; border-radius: 12px; background: white; padding: 5px;">
+            {% endif %}
+            <div>
+                <h3 style="font-size: 24px; margin-bottom: 5px;">{{ sorteio.empresa_patrocinadora.nome }}</h3>
+                <p style="opacity: 0.9;">{{ sorteio.empresa_patrocinadora.descricao|truncatewords:20 }}</p>
+                <a href="{% url 'empresa_detalhe' sorteio.empresa_patrocinadora.id %}" 
+                   class="btn" style="background: white; color: var(--primary); margin-top: 15px;">
+                    Conhecer Patrocinador
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

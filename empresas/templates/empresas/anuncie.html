@@ -1,0 +1,353 @@
+<!-- ============================================================================ -->
+<!-- ARQUIVO: templates/empresas/anuncie.html -->
+<!-- ============================================================================ -->
+
+{% extends 'base.html' %}
+
+{% block title %}Anuncie Sua Empresa - Portal Premiado{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-anuncie {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+    }
+
+    .hero-anuncie h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+    }
+
+    .beneficios-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin: 60px 0;
+    }
+
+    .beneficio-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        transition: all 0.3s;
+    }
+
+    .beneficio-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+
+    .beneficio-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+
+    .beneficio-card h3 {
+        font-size: 24px;
+        color: var(--dark);
+        margin-bottom: 15px;
+    }
+
+    .planos-section {
+        background: var(--light);
+        padding: 80px 0;
+    }
+
+    .planos-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .plano-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .plano-card.destaque {
+        transform: scale(1.05);
+        box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        border: 3px solid var(--primary);
+    }
+
+    .plano-badge {
+        position: absolute;
+        top: 20px;
+        right: -35px;
+        background: var(--secondary);
+        color: white;
+        padding: 5px 40px;
+        transform: rotate(45deg);
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .plano-nome {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--dark);
+        margin-bottom: 10px;
+    }
+
+    .plano-preco {
+        font-size: 48px;
+        font-weight: bold;
+        color: var(--primary);
+        margin: 20px 0;
+    }
+
+    .plano-preco small {
+        font-size: 18px;
+        color: #6b7280;
+    }
+
+    .plano-features {
+        list-style: none;
+        margin: 30px 0;
+        text-align: left;
+    }
+
+    .plano-features li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        color: #374151;
+    }
+
+    .plano-features li:last-child {
+        border-bottom: none;
+    }
+
+    .feature-check {
+        color: var(--success);
+        margin-right: 10px;
+    }
+
+    .feature-x {
+        color: #ef4444;
+        margin-right: 10px;
+    }
+
+    .cta-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+    }
+
+    .cta-section h2 {
+        font-size: 42px;
+        margin-bottom: 20px;
+    }
+
+    .contato-box {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        max-width: 500px;
+        margin: 40px auto 0;
+        text-align: left;
+    }
+
+    .contato-box h3 {
+        color: var(--dark);
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .contato-item {
+        padding: 15px 0;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: #374151;
+        font-size: 16px;
+    }
+
+    @media (max-width: 768px) {
+        .hero-anuncie h1 {
+            font-size: 32px;
+        }
+
+        .plano-card.destaque {
+            transform: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-anuncie">
+    <div class="container">
+        <h1>💼 Anuncie Sua Empresa</h1>
+        <p style="font-size: 20px; opacity: 0.9; max-width: 700px; margin: 0 auto;">
+            Alcance milhares de clientes em potencial e impulsione suas vendas com o Portal Premiado
+        </p>
+    </div>
+</div>
+
+<div class="container">
+    <div class="beneficios-grid">
+        <div class="beneficio-card">
+            <div class="beneficio-icon">📈</div>
+            <h3>Aumente suas Vendas</h3>
+            <p style="color: #6b7280; line-height: 1.6;">
+                Conecte-se diretamente com clientes interessados através do WhatsApp e converta visitas em vendas reais.
+            </p>
+        </div>
+        <div class="beneficio-card">
+            <div class="beneficio-icon">🎯</div>
+            <h3>Público Qualificado</h3>
+            <p style="color: #6b7280; line-height: 1.6;">
+                Nossos visitantes já estão buscando produtos e serviços locais. Chegue até eles no momento certo!
+            </p>
+        </div>
+        <div class="beneficio-card">
+            <div class="beneficio-icon">📊</div>
+            <h3>Métricas em Tempo Real</h3>
+            <p style="color: #6b7280; line-height: 1.6;">
+                Acompanhe visualizações, cliques e leads gerados através do seu painel exclusivo.
+            </p>
+        </div>
+        <div class="beneficio-card">
+            <div class="beneficio-icon">⭐</div>
+            <h3>Construa Reputação</h3>
+            <p style="color: #6b7280; line-height: 1.6;">
+                Receba avaliações de clientes e mostre a qualidade do seu trabalho para novos visitantes.
+            </p>
+        </div>
+        <div class="beneficio-card">
+            <div class="beneficio-icon">🎁</div>
+            <h3>Participe de Sorteios</h3>
+            <p style="color: #6b7280; line-height: 1.6;">
+                Patrocine sorteios e ganhe visibilidade massiva com milhares de participantes engajados.
+            </p>
+        </div>
+        <div class="beneficio-card">
+            <div class="beneficio-icon">💰</div>
+            <h3>Custo-Benefício</h3>
+            <p style="color: #6b7280; line-height: 1.6;">
+                Planos acessíveis com resultados mensuráveis. Invista menos que uma propaganda tradicional!
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="planos-section">
+    <div class="container">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h2 style="font-size: 42px; color: var(--dark); margin-bottom: 15px;">Escolha Seu Plano</h2>
+            <p style="font-size: 18px; color: #6b7280;">Sem taxas ocultas. Cancele quando quiser.</p>
+        </div>
+
+        <div class="planos-grid">
+            <div class="plano-card">
+                <h3 class="plano-nome">Grátis</h3>
+                <div class="plano-preco">
+                    R$ 0<small>/mês</small>
+                </div>
+                <ul class="plano-features">
+                    <li><span class="feature-check">✓</span> Link para redes sociais</li>
+                    <li><span class="feature-check">✓</span> 1 foto no perfil</li>
+                    <li><span class="feature-x">✗</span> Destaque na busca</li>
+                    <li><span class="feature-x">✗</span> Participação em sorteios</li>
+                    <li><span class="feature-x">✗</span> Botão de WhatsApp</li>
+                    <li><span class="feature-x">✗</span> Produtos com link direto</li>
+                </ul>
+                <a href="/admin/" class="btn btn-outline" style="width: 100%; padding: 15px;">
+                    Começar Grátis
+                </a>
+            </div>
+
+            <div class="plano-card destaque">
+                <span class="plano-badge">⭐ Popular</span>
+                <h3 class="plano-nome">Bronze</h3>
+                <div class="plano-preco">
+                    R$ 49<small>/mês</small>
+                </div>
+                <ul class="plano-features">
+                    <li><span class="feature-check">✓</span> Link para redes sociais</li>
+                    <li><span class="feature-check">✓</span> Até 5 fotos no perfil</li>
+                    <li><span class="feature-check">✓</span> Destaque na busca</li>
+                    <li><span class="feature-check">✓</span> 1 sorteio por mês</li>
+                    <li><span class="feature-check">✓</span> Até 10 produtos cadastrados</li>
+                    <li><span class="feature-x">✗</span> Botão de WhatsApp flutuante</li>
+                </ul>
+                <a href="/admin/" class="btn btn-primary" style="width: 100%; padding: 15px;">
+                    Assinar Agora
+                </a>
+            </div>
+
+            <div class="plano-card">
+                <h3 class="plano-nome">Ouro VIP</h3>
+                <div class="plano-preco">
+                    R$ 99<small>/mês</small>
+                </div>
+                <ul class="plano-features">
+                    <li><span class="feature-check">✓</span> Tudo do Bronze, mais:</li>
+                    <li><span class="feature-check">✓</span> Fotos ilimitadas</li>
+                    <li><span class="feature-check">✓</span> Sorteios ilimitados</li>
+                    <li><span class="feature-check">✓</span> Botão WhatsApp flutuante</li>
+                    <li><span class="feature-check">✓</span> Produtos ilimitados</li>
+                    <li><span class="feature-check">✓</span> Cupons de desconto</li>
+                    <li><span class="feature-check">✓</span> Destaque na home</li>
+                    <li><span class="feature-check">✓</span> Suporte prioritário</li>
+                </ul>
+                <a href="/admin/" class="btn" style="background: var(--secondary); color: white; width: 100%; padding: 15px;">
+                    Seja VIP
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <div class="container">
+        <h2>Pronto para Crescer?</h2>
+        <p style="font-size: 20px; opacity: 0.9; max-width: 600px; margin: 0 auto 20px;">
+            Entre em contato conosco e comece a divulgar sua empresa hoje mesmo!
+        </p>
+
+        <div class="contato-box">
+            <h3>📞 Fale Conosco</h3>
+            <div class="contato-item">
+                <span style="font-size: 24px;">💬</span>
+                <div>
+                    <strong>WhatsApp</strong><br>
+                    (31) 99999-9999
+                </div>
+            </div>
+            <div class="contato-item">
+                <span style="font-size: 24px;">📧</span>
+                <div>
+                    <strong>E-mail</strong><br>
+                    contato@portalpremiado.com.br
+                </div>
+            </div>
+            <div class="contato-item">
+                <span style="font-size: 24px;">📍</span>
+                <div>
+                    <strong>Localização</strong><br>
+                    Ipatinga - MG
+                </div>
+            </div>
+            <a href="https://wa.me/5531999999999?text=Olá! Gostaria de anunciar minha empresa no Portal Premiado." 
+               target="_blank" 
+               class="btn btn-primary" 
+               style="width: 100%; margin-top: 20px; padding: 15px;">
+                💬 Iniciar Conversa
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
