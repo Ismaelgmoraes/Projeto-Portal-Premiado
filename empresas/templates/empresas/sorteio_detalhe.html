@@ -1,7 +1,3 @@
-<!-- ============================================================================ -->
-<!-- ARQUIVO: templates/empresas/sorteio_detalhe.html -->
-<!-- ============================================================================ -->
-
 {% extends 'base.html' %}
 
 {% block title %}{{ sorteio.titulo }} - Portal Premiado{% endblock %}
@@ -117,35 +113,15 @@
         margin-bottom: 20px;
     }
 
-    .regras-list {
-        list-style: none;
-        counter-reset: regra-counter;
-    }
-
-    .regras-list li {
-        counter-increment: regra-counter;
-        padding: 15px 20px 15px 60px;
-        margin: 10px 0;
+    /* Estilo corrigido para as regras */
+    .regras-conteudo p {
         background: var(--light);
+        padding: 15px 20px;
+        margin: 10px 0;
         border-radius: 10px;
-        position: relative;
-    }
-
-    .regras-list li::before {
-        content: counter(regra-counter);
-        position: absolute;
-        left: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 30px;
-        height: 30px;
-        background: var(--primary);
-        color: white;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: bold;
+        border-left: 4px solid var(--primary);
+        font-size: 16px;
+        line-height: 1.6;
     }
 
     @media (max-width: 768px) {
@@ -257,13 +233,9 @@
 
     <div class="info-section">
         <h2>📋 Regras do Sorteio</h2>
-        <ol class="regras-list">
-            {% for regra in sorteio.regras|linebreaks|striptags|split:"\n" %}
-                {% if regra %}
-                <li>{{ regra }}</li>
-                {% endif %}
-            {% endfor %}
-        </ol>
+        <div class="regras-conteudo">
+            {{ sorteio.regras|linebreaks }}
+        </div>
     </div>
 
     {% if sorteio.empresa_patrocinadora %}

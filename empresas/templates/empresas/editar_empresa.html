@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Empresa | Portal Premiado{% endblock %}
+
+{% block extra_css %}
+<style>
+    .edit-container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+
+    .form-header {
+        margin-bottom: 30px;
+        border-bottom: 1px solid #e5e7eb;
+        padding-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #374151;
+    }
+
+    /* Estilo dos inputs gerados pelo Django */
+    .form-input {
+        width: 100%;
+        padding: 12px;
+        border: 2px solid #e5e7eb;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+
+    .form-input:focus {
+        border-color: var(--primary);
+        outline: none;
+    }
+
+    .btn-save {
+        width: 100%;
+        padding: 15px;
+        background: var(--success);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s;
+    }
+
+    .btn-save:hover {
+        background: #059669;
+    }
+    
+    .btn-back {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #6b7280;
+        text-decoration: none;
+    }
+    
+    /* Ajuste para inputs de arquivo */
+    input[type="file"] {
+        padding: 10px;
+        background: #f9fafb;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="edit-container">
+        <div class="form-header">
+            <h2>✏️ Editar {{ empresa.nome }}</h2>
+            <p style="color: #6b7280;">Atualize as informações que aparecem para seus clientes.</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small style="color: #9ca3af; display: block; margin-top: 5px;">{{ field.help_text }}</small>
+                {% endif %}
+                {% if field.errors %}
+                    <div style="color: #ef4444; font-size: 0.9rem; margin-top: 5px; font-weight: 500;">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-save">💾 Salvar Alterações</button>
+            <a href="{% url 'painel_lojista' %}" class="btn-back">Cancelar e Voltar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

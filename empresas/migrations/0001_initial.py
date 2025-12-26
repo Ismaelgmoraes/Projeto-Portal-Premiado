@@ -13,267 +13,703 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('auth', '0012_alter_user_first_name_max_length'),
+        ("auth", "0012_alter_user_first_name_max_length"),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Categoria',
+            name="Categoria",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField(max_length=100)),
-                ('icone', models.CharField(blank=True, max_length=50)),
-                ('ativa', models.BooleanField(default=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nome", models.CharField(max_length=100)),
+                ("icone", models.CharField(blank=True, max_length=50)),
+                ("ativa", models.BooleanField(default=True)),
             ],
             options={
-                'verbose_name_plural': 'Categorias',
+                "verbose_name_plural": "Categorias",
             },
         ),
         migrations.CreateModel(
-            name='Plano',
+            name="Plano",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField(choices=[('gratis', 'Grátis'), ('bronze', 'Bronze'), ('ouro', 'Ouro VIP')], max_length=50, unique=True)),
-                ('preco', models.DecimalField(decimal_places=2, help_text='RN11: Sem cobrança na Fase 1', max_digits=10)),
-                ('max_fotos', models.IntegerField()),
-                ('destaque_busca', models.BooleanField(default=False)),
-                ('sorteios_mes', models.IntegerField(default=0)),
-                ('botao_whatsapp', models.BooleanField(default=False)),
-                ('banner_home', models.BooleanField(default=False, help_text='RN7: Banner gigante na home para patrocinador')),
-                ('ativo_fase', models.BooleanField(default=True, help_text='RN11: Ativo apenas na fase correta do projeto')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "nome",
+                    models.CharField(
+                        choices=[
+                            ("gratis", "Grátis"),
+                            ("bronze", "Bronze"),
+                            ("ouro", "Ouro VIP"),
+                        ],
+                        max_length=50,
+                        unique=True,
+                    ),
+                ),
+                (
+                    "preco",
+                    models.DecimalField(
+                        decimal_places=2,
+                        help_text="RN11: Sem cobrança na Fase 1",
+                        max_digits=10,
+                    ),
+                ),
+                ("max_fotos", models.IntegerField()),
+                ("destaque_busca", models.BooleanField(default=False)),
+                ("sorteios_mes", models.IntegerField(default=0)),
+                ("botao_whatsapp", models.BooleanField(default=False)),
+                (
+                    "banner_home",
+                    models.BooleanField(
+                        default=False,
+                        help_text="RN7: Banner gigante na home para patrocinador",
+                    ),
+                ),
+                (
+                    "ativo_fase",
+                    models.BooleanField(
+                        default=True,
+                        help_text="RN11: Ativo apenas na fase correta do projeto",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Usuario',
+            name="Usuario",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('password', models.CharField(max_length=128, verbose_name='password')),
-                ('last_login', models.DateTimeField(blank=True, null=True, verbose_name='last login')),
-                ('is_superuser', models.BooleanField(default=False, help_text='Designates that this user has all permissions without explicitly assigning them.', verbose_name='superuser status')),
-                ('username', models.CharField(error_messages={'unique': 'A user with that username already exists.'}, help_text='Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.', max_length=150, unique=True, validators=[django.contrib.auth.validators.UnicodeUsernameValidator()], verbose_name='username')),
-                ('first_name', models.CharField(blank=True, max_length=150, verbose_name='first name')),
-                ('last_name', models.CharField(blank=True, max_length=150, verbose_name='last name')),
-                ('email', models.EmailField(blank=True, max_length=254, verbose_name='email address')),
-                ('is_staff', models.BooleanField(default=False, help_text='Designates whether the user can log into this admin site.', verbose_name='staff status')),
-                ('is_active', models.BooleanField(default=True, help_text='Designates whether this user should be treated as active. Unselect this instead of deleting accounts.', verbose_name='active')),
-                ('date_joined', models.DateTimeField(default=django.utils.timezone.now, verbose_name='date joined')),
-                ('whatsapp', models.CharField(help_text='Formato: 31999999999', max_length=15, unique=True)),
-                ('cpf', models.CharField(help_text='CPF sem pontuação', max_length=11, unique=True)),
-                ('data_nascimento', models.DateField()),
-                ('aceite_lgpd', models.BooleanField(default=False, help_text='LGPD: Consentimento para compartilhamento de dados')),
-                ('ultima_atividade', models.DateTimeField(auto_now=True)),
-                ('conta_ativa', models.BooleanField(default=True)),
-                ('instagram_usuario', models.CharField(blank=True, max_length=100)),
-                ('segue_instagram_portal', models.BooleanField(default=False)),
-                ('groups', models.ManyToManyField(blank=True, help_text='The groups this user belongs to. A user will get all permissions granted to each of their groups.', related_name='user_set', related_query_name='user', to='auth.group', verbose_name='groups')),
-                ('user_permissions', models.ManyToManyField(blank=True, help_text='Specific permissions for this user.', related_name='user_set', related_query_name='user', to='auth.permission', verbose_name='user permissions')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("password", models.CharField(max_length=128, verbose_name="password")),
+                (
+                    "last_login",
+                    models.DateTimeField(
+                        blank=True, null=True, verbose_name="last login"
+                    ),
+                ),
+                (
+                    "is_superuser",
+                    models.BooleanField(
+                        default=False,
+                        help_text="Designates that this user has all permissions without explicitly assigning them.",
+                        verbose_name="superuser status",
+                    ),
+                ),
+                (
+                    "username",
+                    models.CharField(
+                        error_messages={
+                            "unique": "A user with that username already exists."
+                        },
+                        help_text="Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.",
+                        max_length=150,
+                        unique=True,
+                        validators=[
+                            django.contrib.auth.validators.UnicodeUsernameValidator()
+                        ],
+                        verbose_name="username",
+                    ),
+                ),
+                (
+                    "first_name",
+                    models.CharField(
+                        blank=True, max_length=150, verbose_name="first name"
+                    ),
+                ),
+                (
+                    "last_name",
+                    models.CharField(
+                        blank=True, max_length=150, verbose_name="last name"
+                    ),
+                ),
+                (
+                    "email",
+                    models.EmailField(
+                        blank=True, max_length=254, verbose_name="email address"
+                    ),
+                ),
+                (
+                    "is_staff",
+                    models.BooleanField(
+                        default=False,
+                        help_text="Designates whether the user can log into this admin site.",
+                        verbose_name="staff status",
+                    ),
+                ),
+                (
+                    "is_active",
+                    models.BooleanField(
+                        default=True,
+                        help_text="Designates whether this user should be treated as active. Unselect this instead of deleting accounts.",
+                        verbose_name="active",
+                    ),
+                ),
+                (
+                    "date_joined",
+                    models.DateTimeField(
+                        default=django.utils.timezone.now, verbose_name="date joined"
+                    ),
+                ),
+                (
+                    "whatsapp",
+                    models.CharField(
+                        help_text="Formato: 31999999999", max_length=15, unique=True
+                    ),
+                ),
+                (
+                    "cpf",
+                    models.CharField(
+                        help_text="CPF sem pontuação", max_length=11, unique=True
+                    ),
+                ),
+                ("data_nascimento", models.DateField()),
+                (
+                    "aceite_lgpd",
+                    models.BooleanField(
+                        default=False,
+                        help_text="LGPD: Consentimento para compartilhamento de dados",
+                    ),
+                ),
+                ("ultima_atividade", models.DateTimeField(auto_now=True)),
+                ("conta_ativa", models.BooleanField(default=True)),
+                ("instagram_usuario", models.CharField(blank=True, max_length=100)),
+                ("segue_instagram_portal", models.BooleanField(default=False)),
+                (
+                    "groups",
+                    models.ManyToManyField(
+                        blank=True,
+                        help_text="The groups this user belongs to. A user will get all permissions granted to each of their groups.",
+                        related_name="user_set",
+                        related_query_name="user",
+                        to="auth.group",
+                        verbose_name="groups",
+                    ),
+                ),
+                (
+                    "user_permissions",
+                    models.ManyToManyField(
+                        blank=True,
+                        help_text="Specific permissions for this user.",
+                        related_name="user_set",
+                        related_query_name="user",
+                        to="auth.permission",
+                        verbose_name="user permissions",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'user',
-                'verbose_name_plural': 'users',
-                'abstract': False,
+                "verbose_name": "user",
+                "verbose_name_plural": "users",
+                "abstract": False,
             },
             managers=[
-                ('objects', django.contrib.auth.models.UserManager()),
+                ("objects", django.contrib.auth.models.UserManager()),
             ],
         ),
         migrations.CreateModel(
-            name='Empresa',
+            name="Empresa",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField(max_length=200)),
-                ('descricao', models.TextField()),
-                ('telefone', models.CharField(max_length=20)),
-                ('whatsapp', models.CharField(max_length=20)),
-                ('email', models.EmailField(blank=True, max_length=254)),
-                ('instagram', models.CharField(blank=True, max_length=100)),
-                ('endereco', models.CharField(max_length=300)),
-                ('bairro', models.CharField(max_length=100)),
-                ('cidade', models.CharField(max_length=100)),
-                ('estado', models.CharField(max_length=2)),
-                ('horario_funcionamento', models.TextField(blank=True)),
-                ('logo', models.ImageField(blank=True, upload_to='empresas/logos/')),
-                ('banner', models.ImageField(blank=True, upload_to='empresas/banners/')),
-                ('visualizacoes', models.IntegerField(default=0)),
-                ('cliques_whatsapp', models.IntegerField(default=0, help_text='RN8: Leads gerados (cliques no WhatsApp)')),
-                ('avaliacao_media', models.DecimalField(decimal_places=2, default=0, max_digits=3)),
-                ('ativa', models.BooleanField(default=True)),
-                ('destaque', models.BooleanField(default=False)),
-                ('patrocinando_sorteio_principal', models.BooleanField(default=False, help_text='RN7: Banner gigante na home durante sorteio')),
-                ('data_cadastro', models.DateTimeField(auto_now_add=True)),
-                ('conteudo_verificado', models.BooleanField(default=False)),
-                ('conteudo_aprovado', models.BooleanField(default=True)),
-                ('categoria', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, to='empresas.categoria')),
-                ('proprietario', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='empresas', to=settings.AUTH_USER_MODEL)),
-                ('plano', models.ForeignKey(null=True, on_delete=django.db.models.deletion.SET_NULL, to='empresas.plano')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nome", models.CharField(max_length=200)),
+                ("descricao", models.TextField()),
+                ("telefone", models.CharField(max_length=20)),
+                ("whatsapp", models.CharField(max_length=20)),
+                ("email", models.EmailField(blank=True, max_length=254)),
+                ("instagram", models.CharField(blank=True, max_length=100)),
+                ("endereco", models.CharField(max_length=300)),
+                ("bairro", models.CharField(max_length=100)),
+                ("cidade", models.CharField(max_length=100)),
+                ("estado", models.CharField(max_length=2)),
+                ("horario_funcionamento", models.TextField(blank=True)),
+                ("logo", models.ImageField(blank=True, upload_to="empresas/logos/")),
+                (
+                    "banner",
+                    models.ImageField(blank=True, upload_to="empresas/banners/"),
+                ),
+                ("visualizacoes", models.IntegerField(default=0)),
+                (
+                    "cliques_whatsapp",
+                    models.IntegerField(
+                        default=0, help_text="RN8: Leads gerados (cliques no WhatsApp)"
+                    ),
+                ),
+                (
+                    "avaliacao_media",
+                    models.DecimalField(decimal_places=2, default=0, max_digits=3),
+                ),
+                ("ativa", models.BooleanField(default=True)),
+                ("destaque", models.BooleanField(default=False)),
+                (
+                    "patrocinando_sorteio_principal",
+                    models.BooleanField(
+                        default=False,
+                        help_text="RN7: Banner gigante na home durante sorteio",
+                    ),
+                ),
+                ("data_cadastro", models.DateTimeField(auto_now_add=True)),
+                ("conteudo_verificado", models.BooleanField(default=False)),
+                ("conteudo_aprovado", models.BooleanField(default=True)),
+                (
+                    "categoria",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to="empresas.categoria",
+                    ),
+                ),
+                (
+                    "proprietario",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="empresas",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
+                (
+                    "plano",
+                    models.ForeignKey(
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to="empresas.plano",
+                    ),
+                ),
             ],
             options={
-                'ordering': ['-destaque', '-avaliacao_media'],
+                "ordering": ["-destaque", "-avaliacao_media"],
             },
         ),
         migrations.CreateModel(
-            name='Cupom',
+            name="Cupom",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('codigo', models.CharField(max_length=50)),
-                ('descricao', models.CharField(max_length=200)),
-                ('desconto', models.CharField(max_length=100)),
-                ('validade', models.DateField()),
-                ('ativo', models.BooleanField(default=True)),
-                ('usos', models.IntegerField(default=0)),
-                ('max_usos', models.IntegerField(blank=True, null=True)),
-                ('empresa', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='cupons', to='empresas.empresa')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("codigo", models.CharField(max_length=50)),
+                ("descricao", models.CharField(max_length=200)),
+                ("desconto", models.CharField(max_length=100)),
+                ("validade", models.DateField()),
+                ("ativo", models.BooleanField(default=True)),
+                ("usos", models.IntegerField(default=0)),
+                ("max_usos", models.IntegerField(blank=True, null=True)),
+                (
+                    "empresa",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="cupons",
+                        to="empresas.empresa",
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='LogConsentimentoLGPD',
+            name="LogConsentimentoLGPD",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data_consentimento', models.DateTimeField(auto_now_add=True)),
-                ('ip_address', models.GenericIPAddressField()),
-                ('aceite', models.BooleanField()),
-                ('texto_consentimento', models.TextField()),
-                ('usuario', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("data_consentimento", models.DateTimeField(auto_now_add=True)),
+                ("ip_address", models.GenericIPAddressField()),
+                ("aceite", models.BooleanField()),
+                ("texto_consentimento", models.TextField()),
+                (
+                    "usuario",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Log Consentimento LGPD',
-                'verbose_name_plural': 'Logs Consentimento LGPD',
+                "verbose_name": "Log Consentimento LGPD",
+                "verbose_name_plural": "Logs Consentimento LGPD",
             },
         ),
         migrations.CreateModel(
-            name='PontoUsuario',
+            name="PontoUsuario",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('pontos', models.IntegerField(default=0)),
-                ('nivel', models.IntegerField(default=1)),
-                ('usuario', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("pontos", models.IntegerField(default=0)),
+                ("nivel", models.IntegerField(default=1)),
+                (
+                    "usuario",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='HistoricoPontos',
+            name="HistoricoPontos",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('quantidade', models.IntegerField()),
-                ('motivo', models.CharField(max_length=200)),
-                ('data', models.DateTimeField(auto_now_add=True)),
-                ('usuario_pontos', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='empresas.pontousuario')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("quantidade", models.IntegerField()),
+                ("motivo", models.CharField(max_length=200)),
+                ("data", models.DateTimeField(auto_now_add=True)),
+                (
+                    "usuario_pontos",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="empresas.pontousuario",
+                    ),
+                ),
             ],
             options={
-                'verbose_name_plural': 'Histórico de Pontos',
-                'ordering': ['-data'],
+                "verbose_name_plural": "Histórico de Pontos",
+                "ordering": ["-data"],
             },
         ),
         migrations.CreateModel(
-            name='Produto',
+            name="Produto",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField(max_length=200)),
-                ('descricao', models.TextField(blank=True)),
-                ('preco', models.DecimalField(blank=True, decimal_places=2, max_digits=10, null=True)),
-                ('foto', models.ImageField(help_text='RN10: Use fotos reais, não imagens genéricas', upload_to='produtos/')),
-                ('foto_e_real', models.BooleanField(default=False, help_text='Confirmar que é foto real do produto')),
-                ('destaque', models.BooleanField(default=False)),
-                ('cliques', models.IntegerField(default=0)),
-                ('ativo', models.BooleanField(default=True)),
-                ('data_cadastro', models.DateTimeField(auto_now_add=True)),
-                ('codigo_referencia', models.CharField(blank=True, max_length=50)),
-                ('empresa', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='produtos', to='empresas.empresa')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nome", models.CharField(max_length=200)),
+                ("descricao", models.TextField(blank=True)),
+                (
+                    "preco",
+                    models.DecimalField(
+                        blank=True, decimal_places=2, max_digits=10, null=True
+                    ),
+                ),
+                (
+                    "foto",
+                    models.ImageField(
+                        help_text="RN10: Use fotos reais, não imagens genéricas",
+                        upload_to="produtos/",
+                    ),
+                ),
+                (
+                    "foto_e_real",
+                    models.BooleanField(
+                        default=False, help_text="Confirmar que é foto real do produto"
+                    ),
+                ),
+                ("destaque", models.BooleanField(default=False)),
+                ("cliques", models.IntegerField(default=0)),
+                ("ativo", models.BooleanField(default=True)),
+                ("data_cadastro", models.DateTimeField(auto_now_add=True)),
+                ("codigo_referencia", models.CharField(blank=True, max_length=50)),
+                (
+                    "empresa",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="produtos",
+                        to="empresas.empresa",
+                    ),
+                ),
             ],
             options={
-                'ordering': ['-destaque', '-data_cadastro'],
+                "ordering": ["-destaque", "-data_cadastro"],
             },
         ),
         migrations.CreateModel(
-            name='ControleCliqueProduto',
+            name="ControleCliqueProduto",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('timestamp', models.DateTimeField(auto_now_add=True)),
-                ('ip_address', models.GenericIPAddressField(blank=True, null=True)),
-                ('usuario', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
-                ('produto', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to='empresas.produto')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("timestamp", models.DateTimeField(auto_now_add=True)),
+                ("ip_address", models.GenericIPAddressField(blank=True, null=True)),
+                (
+                    "usuario",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
+                (
+                    "produto",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to="empresas.produto",
+                    ),
+                ),
             ],
             options={
-                'ordering': ['-timestamp'],
+                "ordering": ["-timestamp"],
             },
         ),
         migrations.CreateModel(
-            name='SolicitacaoExclusaoDados',
+            name="SolicitacaoExclusaoDados",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data_solicitacao', models.DateTimeField(auto_now_add=True)),
-                ('motivo', models.TextField(blank=True)),
-                ('processada', models.BooleanField(default=False)),
-                ('data_processamento', models.DateTimeField(blank=True, null=True)),
-                ('usuario', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("data_solicitacao", models.DateTimeField(auto_now_add=True)),
+                ("motivo", models.TextField(blank=True)),
+                ("processada", models.BooleanField(default=False)),
+                ("data_processamento", models.DateTimeField(blank=True, null=True)),
+                (
+                    "usuario",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Solicitação de Exclusão de Dados',
-                'verbose_name_plural': 'Solicitações de Exclusão de Dados',
+                "verbose_name": "Solicitação de Exclusão de Dados",
+                "verbose_name_plural": "Solicitações de Exclusão de Dados",
             },
         ),
         migrations.CreateModel(
-            name='Sorteio',
+            name="Sorteio",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('titulo', models.CharField(max_length=200)),
-                ('descricao', models.TextField()),
-                ('premio', models.CharField(max_length=200)),
-                ('imagem', models.ImageField(upload_to='sorteios/')),
-                ('data_inicio', models.DateTimeField()),
-                ('data_fim', models.DateTimeField()),
-                ('data_sorteio', models.DateTimeField()),
-                ('status', models.CharField(choices=[('ativo', 'Ativo'), ('encerrado', 'Encerrado'), ('em_breve', 'Em Breve')], default='em_breve', max_length=20)),
-                ('meta_participantes', models.IntegerField(default=1000)),
-                ('max_participantes', models.IntegerField(blank=True, help_text='Gatilho de encerramento automático', null=True)),
-                ('premio_progressivo', models.TextField(blank=True, help_text='Descrição dos prêmios progressivos')),
-                ('regras', models.TextField()),
-                ('requer_seguir_portal', models.BooleanField(default=True, help_text='RN3: Cliente deve seguir página do Guia Premiado')),
-                ('requer_seguir_instagram', models.BooleanField(default=True, help_text='RN4: Cliente deve seguir Instagram da empresa/portal')),
-                ('prazo_reclame_dias', models.IntegerField(default=180, help_text='Prazo para reclamar prêmio antes da prescrição')),
-                ('data_sorteio_realizado', models.DateTimeField(blank=True, null=True)),
-                ('premio_reclamado', models.BooleanField(default=False)),
-                ('data_reclame_premio', models.DateTimeField(blank=True, null=True)),
-                ('empresa_patrocinadora', models.ForeignKey(help_text='RN2: Sorteio deve estar vinculado a patrocinador', null=True, on_delete=django.db.models.deletion.SET_NULL, to='empresas.empresa')),
-                ('ganhador', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='sorteios_ganhos', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("titulo", models.CharField(max_length=200)),
+                ("descricao", models.TextField()),
+                ("premio", models.CharField(max_length=200)),
+                ("imagem", models.ImageField(upload_to="sorteios/")),
+                ("data_inicio", models.DateTimeField()),
+                ("data_fim", models.DateTimeField()),
+                ("data_sorteio", models.DateTimeField()),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[
+                            ("ativo", "Ativo"),
+                            ("encerrado", "Encerrado"),
+                            ("em_breve", "Em Breve"),
+                        ],
+                        default="em_breve",
+                        max_length=20,
+                    ),
+                ),
+                ("meta_participantes", models.IntegerField(default=1000)),
+                (
+                    "max_participantes",
+                    models.IntegerField(
+                        blank=True,
+                        help_text="Gatilho de encerramento automático",
+                        null=True,
+                    ),
+                ),
+                (
+                    "premio_progressivo",
+                    models.TextField(
+                        blank=True, help_text="Descrição dos prêmios progressivos"
+                    ),
+                ),
+                ("regras", models.TextField()),
+                (
+                    "requer_seguir_portal",
+                    models.BooleanField(
+                        default=True,
+                        help_text="RN3: Cliente deve seguir página do Guia Premiado",
+                    ),
+                ),
+                (
+                    "requer_seguir_instagram",
+                    models.BooleanField(
+                        default=True,
+                        help_text="RN4: Cliente deve seguir Instagram da empresa/portal",
+                    ),
+                ),
+                (
+                    "prazo_reclame_dias",
+                    models.IntegerField(
+                        default=180,
+                        help_text="Prazo para reclamar prêmio antes da prescrição",
+                    ),
+                ),
+                ("data_sorteio_realizado", models.DateTimeField(blank=True, null=True)),
+                ("premio_reclamado", models.BooleanField(default=False)),
+                ("data_reclame_premio", models.DateTimeField(blank=True, null=True)),
+                (
+                    "empresa_patrocinadora",
+                    models.ForeignKey(
+                        help_text="RN2: Sorteio deve estar vinculado a patrocinador",
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        to="empresas.empresa",
+                    ),
+                ),
+                (
+                    "ganhador",
+                    models.ForeignKey(
+                        blank=True,
+                        null=True,
+                        on_delete=django.db.models.deletion.SET_NULL,
+                        related_name="sorteios_ganhos",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Avaliacao',
+            name="Avaliacao",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nota', models.IntegerField(choices=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)])),
-                ('comentario', models.TextField(blank=True)),
-                ('data', models.DateTimeField(auto_now_add=True)),
-                ('aprovada', models.BooleanField(default=True)),
-                ('denunciada', models.BooleanField(default=False)),
-                ('usuario', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
-                ('empresa', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='avaliacoes', to='empresas.empresa')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "nota",
+                    models.IntegerField(
+                        choices=[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)]
+                    ),
+                ),
+                ("comentario", models.TextField(blank=True)),
+                ("data", models.DateTimeField(auto_now_add=True)),
+                ("aprovada", models.BooleanField(default=True)),
+                ("denunciada", models.BooleanField(default=False)),
+                (
+                    "usuario",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
+                (
+                    "empresa",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="avaliacoes",
+                        to="empresas.empresa",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Avaliação',
-                'verbose_name_plural': 'Avaliações',
-                'unique_together': {('empresa', 'usuario')},
+                "verbose_name": "Avaliação",
+                "verbose_name_plural": "Avaliações",
+                "unique_together": {("empresa", "usuario")},
             },
         ),
         migrations.CreateModel(
-            name='ParticipacaoSorteio',
+            name="ParticipacaoSorteio",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('cupons', models.IntegerField(default=1)),
-                ('data_participacao', models.DateTimeField(auto_now_add=True)),
-                ('confirmou_seguir_portal', models.BooleanField(default=False)),
-                ('confirmou_seguir_instagram', models.BooleanField(default=False)),
-                ('usuario_instagram', models.CharField(blank=True, max_length=100)),
-                ('validacao_instagram_pendente', models.BooleanField(default=True)),
-                ('validacao_instagram_aprovada', models.BooleanField(default=False)),
-                ('participacao_valida', models.BooleanField(default=False, help_text='Validada após conferência das regras')),
-                ('usuario', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, to=settings.AUTH_USER_MODEL)),
-                ('sorteio', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='participantes', to='empresas.sorteio')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("cupons", models.IntegerField(default=1)),
+                ("data_participacao", models.DateTimeField(auto_now_add=True)),
+                ("confirmou_seguir_portal", models.BooleanField(default=False)),
+                ("confirmou_seguir_instagram", models.BooleanField(default=False)),
+                ("usuario_instagram", models.CharField(blank=True, max_length=100)),
+                ("validacao_instagram_pendente", models.BooleanField(default=True)),
+                ("validacao_instagram_aprovada", models.BooleanField(default=False)),
+                (
+                    "participacao_valida",
+                    models.BooleanField(
+                        default=False, help_text="Validada após conferência das regras"
+                    ),
+                ),
+                (
+                    "usuario",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
+                (
+                    "sorteio",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="participantes",
+                        to="empresas.sorteio",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Participação em Sorteio',
-                'verbose_name_plural': 'Participações em Sorteios',
-                'unique_together': {('sorteio', 'usuario')},
+                "verbose_name": "Participação em Sorteio",
+                "verbose_name_plural": "Participações em Sorteios",
+                "unique_together": {("sorteio", "usuario")},
             },
         ),
     ]

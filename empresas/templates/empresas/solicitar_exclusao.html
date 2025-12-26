@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Exclusão de Dados - LGPD{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 600px; padding: 60px 20px;">
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <span style="font-size: 3rem;">🛡️</span>
+            <h1 style="margin-top: 10px;">Privacidade e Dados</h1>
+        </div>
+
+        <p style="color: #666; margin-bottom: 30px; line-height: 1.6;">
+            Conforme a Lei Geral de Proteção de Dados (LGPD), você tem o direito de solicitar a exclusão completa das suas informações pessoais do nosso sistema.
+            <br><br>
+            <strong>Atenção:</strong> Ao confirmar, sua conta será desativada, você perderá seus pontos acumulados e não poderá mais participar dos sorteios ativos.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold;">Motivo (Opcional)</label>
+                <textarea name="motivo" rows="4" style="width: 100%; padding: 12px; border: 2px solid #eee; border-radius: 8px;" placeholder="Por que você deseja excluir seus dados?"></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; background: #ef4444; color: white; padding: 15px; font-weight: bold; border: none; cursor: pointer;">
+                🗑️ Confirmar Exclusão de Dados
+            </button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'home' %}" style="color: #666; text-decoration: none;">Cancelar e Voltar</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

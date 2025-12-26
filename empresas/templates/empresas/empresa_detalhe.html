@@ -290,6 +290,50 @@
         font-size: 24px;
     }
 
+    /* ESTILOS NOVOS DO MAPA */
+    .mapa-box {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        margin-top: 20px;
+        margin-bottom: 40px;
+    }
+
+    .btn-gps {
+        flex: 1;
+        padding: 12px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        text-align: center;
+        transition: transform 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: white;
+    }
+
+    .btn-gps:hover {
+        transform: translateY(-2px);
+        opacity: 0.95;
+    }
+
+    .google-maps {
+        background-color: #4285F4;
+    }
+
+    .waze {
+        background-color: #33CCFF;
+    }
+
+    .gps-buttons {
+        display: flex; 
+        gap: 15px; 
+        margin-bottom: 20px; 
+        flex-wrap: wrap;
+    }
+
     @media (max-width: 768px) {
         .empresa-header-content {
             flex-direction: column;
@@ -298,6 +342,10 @@
 
         .produtos-grid {
             grid-template-columns: 1fr;
+        }
+        
+        .gps-buttons {
+            flex-direction: column;
         }
     }
 </style>
@@ -490,6 +538,38 @@
         </div>
         {% endif %}
     </div>
+
+    <div class="mapa-box">
+        <h3 style="margin-bottom: 20px;">📍 Localização & Rotas</h3>
+        
+        <div class="gps-buttons">
+            <a href="https://www.google.com/maps/dir/?api=1&destination={{ empresa.endereco }} {{ empresa.bairro }} {{ empresa.cidade }}" 
+               target="_blank" class="btn-gps google-maps">
+               🗺️ Abrir no Google Maps
+            </a>
+            
+            <a href="https://waze.com/ul?q={{ empresa.endereco }} {{ empresa.bairro }} {{ empresa.cidade }}&navigate=yes" 
+               target="_blank" class="btn-gps waze">
+               🚙 Abrir no Waze
+            </a>
+        </div>
+
+        <div style="width: 100%; height: 350px; border-radius: 12px; overflow: hidden; border: 1px solid #e5e7eb;">
+            <iframe 
+                width="100%" 
+                height="100%" 
+                src="https://maps.google.com/maps?q={{ empresa.endereco }} {{ empresa.bairro }} {{ empresa.cidade }}&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                frameborder="0" 
+                scrolling="no" 
+                marginheight="0" 
+                marginwidth="0">
+            </iframe>
+        </div>
+        <p style="margin-top: 10px; font-size: 13px; color: #9ca3af; text-align: center;">
+            * Endereço cadastrado: {{ empresa.endereco }}, {{ empresa.cidade }}
+        </p>
+    </div>
+
 </div>
 
 <script>
